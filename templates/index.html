@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoanFlow - Full Stack Loan Portal</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>LoanFlow</h1>
+        <p>Apply for a personal loan and get a quick eligibility preview.</p>
+      </header>
+
+      <section class="card">
+        <h2>New Loan Application</h2>
+        <form id="loan-form">
+          <div class="grid">
+            <label>
+              Full Name
+              <input type="text" name="full_name" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" required />
+            </label>
+            <label>
+              Loan Amount ($)
+              <input type="number" name="amount" min="1" step="0.01" required />
+            </label>
+            <label>
+              Term (months)
+              <input type="number" name="term_months" min="1" required />
+            </label>
+            <label>
+              Annual Income ($)
+              <input type="number" name="annual_income" min="1" step="0.01" required />
+            </label>
+            <label>
+              Purpose
+              <input type="text" name="purpose" placeholder="Debt consolidation, medical, etc." required />
+            </label>
+          </div>
+
+          <button type="submit">Submit Application</button>
+        </form>
+        <p id="result" class="result"></p>
+      </section>
+
+      <section class="card">
+        <h2>Applications</h2>
+        <button id="refresh">Refresh List</button>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Amount</th>
+                <th>Term</th>
+                <th>Status</th>
+                <th>Rate</th>
+                <th>Monthly Payment</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody id="loan-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
